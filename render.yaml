@@ -1,0 +1,20 @@
+# Render Blueprint: persistent disk requires a paid web service tier.
+services:
+  - type: web
+    name: mobile-food-passport
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: MFP_DB_PATH
+        value: /app/storage/mfp.sqlite3
+      - key: MFP_UPLOAD_DIR
+        value: /app/storage/private_uploads
+      - key: MFP_ALLOW_DEMO
+        value: '0'
+      - key: MFP_SECURE_COOKIE
+        value: '1'
+    disk:
+      name: mfp-data
+      mountPath: /app/storage
+      sizeGB: 1
